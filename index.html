@@ -92,6 +92,7 @@ body {
 		</style>
 		<link id="-gd-engine-icon" rel="icon" type="image/png" href="index.icon.png" />
 <link rel="apple-touch-icon" href="index.apple-touch-icon.png"/>
+<script>if(matchMedia('(pointer: coarse)').matches){const r=window.devicePixelRatio;if(r>2)Object.defineProperty(window,'devicePixelRatio',{get:()=>2,configurable:true})}</script>
 <style>
 #trainer-ask{position:fixed;inset:0 0 auto 0;z-index:10;display:none;gap:8px;align-items:center;flex-wrap:wrap;padding:10px max(12px,env(safe-area-inset-right)) 10px max(12px,env(safe-area-inset-left));background:#0b1f17;border-bottom:2px solid #5bb88c;font:18px Tahoma,Arial,sans-serif;touch-action:auto}
 #trainer-ask label{color:#7dffb8;width:100%;font-size:15px}
@@ -149,7 +150,7 @@ window.trainerAsk=function(title,value,ok,cancel,cb){
 
 		<script src="index.js"></script>
 		<script>
-const GODOT_CONFIG = {"args":[],"canvasResizePolicy":2,"emscriptenPoolSize":8,"ensureCrossOriginIsolationHeaders":true,"executable":"index","experimentalVK":false,"fileSizes":{"index.pck":1287728,"index.wasm":32012415},"focusCanvas":true,"gdextensionLibs":[],"godotPoolSize":4};
+const GODOT_CONFIG = {"args":[],"canvasResizePolicy":2,"emscriptenPoolSize":8,"ensureCrossOriginIsolationHeaders":true,"executable":"index","experimentalVK":false,"fileSizes":{"index.pck":1288352,"index.wasm":32012415},"focusCanvas":true,"gdextensionLibs":[],"godotPoolSize":4};
 const GODOT_THREADS_ENABLED = false;
 const engine = new Engine(GODOT_CONFIG);
 
