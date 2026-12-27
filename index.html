@@ -143,7 +143,12 @@ window.trainerAsk=function(title,value,ok,cancel,cb){
   var i=f.querySelector('input'),b=f.querySelectorAll('button');
   f.dir=/[\u0600-\u06ff]/.test(ok)?'rtl':'ltr';
   f.querySelector('label').textContent=title;b[0].textContent=ok;b[1].textContent=cancel;i.value=value;
-  function end(v){f.style.display='none';i.blur();document.getElementById('canvas').focus();cb(v);}
+  var opened=Date.now();
+  // a tap on the game keeps what was typed, without sending it as a command
+  function away(e){if(Date.now()-opened>400&&!f.contains(e.target))end(i.value,true);}
+  function end(v,kept){window.removeEventListener('pointerdown',away,true);window.removeEventListener('touchstart',away,true);f.style.display='none';i.blur();document.getElementById('canvas').focus();cb(v,!!kept);}
+  if(f.away){window.removeEventListener('pointerdown',f.away,true);window.removeEventListener('touchstart',f.away,true);}
+  f.away=away;window.addEventListener('pointerdown',away,true);window.addEventListener('touchstart',away,true);
   f.onsubmit=function(e){e.preventDefault();end(i.value);};
   b[1].onclick=function(){end(null);};
   f.style.display='flex';i.focus();i.select();
@@ -169,7 +174,7 @@ window.trainerAsk=function(title,value,ok,cancel,cb){
 
 		<script src="index.js"></script>
 		<script>
-const GODOT_CONFIG = {"args":[],"canvasResizePolicy":2,"emscriptenPoolSize":8,"ensureCrossOriginIsolationHeaders":true,"executable":"index","experimentalVK":false,"fileSizes":{"index.pck":1401344,"index.wasm":32012415},"focusCanvas":true,"gdextensionLibs":[],"godotPoolSize":4};
+const GODOT_CONFIG = {"args":[],"canvasResizePolicy":2,"emscriptenPoolSize":8,"ensureCrossOriginIsolationHeaders":true,"executable":"index","experimentalVK":false,"fileSizes":{"index.pck":1468068,"index.wasm":32012415},"focusCanvas":true,"gdextensionLibs":[],"godotPoolSize":4};
 const GODOT_THREADS_ENABLED = false;
 const engine = new Engine(GODOT_CONFIG);
 
