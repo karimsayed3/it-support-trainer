@@ -99,6 +99,19 @@ body {
 #trainer-ask button{font-size:17px;padding:10px 16px;border-radius:8px;border:1px solid #5bb88c;background:#1f4a37;color:#fff}
 </style>
 <script>
+// The engine prepares every material for every kind of light before the first
+// picture, which takes most of the start-up time. This game only has omni lights,
+// so the other kinds are left out. Adding a spot, sun or area light, a lightmap or
+// a reflection probe to the game means taking its name off this list.
+(function(){
+  var P=window.WebGL2RenderingContext&&WebGL2RenderingContext.prototype;if(!P)return;
+  var off=['DISABLE_LIGHT_AREA','DISABLE_LIGHT_SPOT','DISABLE_LIGHT_DIRECTIONAL','DISABLE_LIGHTMAP','DISABLE_REFLECTION_PROBE'],nl=String.fromCharCode(10),set=P.shaderSource;
+  P.shaderSource=function(s,x){
+    var add=off.filter(function(d){return x.indexOf('ifndef '+d)>=0&&x.indexOf('#define '+d+nl)<0;}).map(function(d){return '#define '+d+nl;}).join('');
+    var i=x.indexOf(nl)+1;
+    return set.call(this,s,add&&x.indexOf('#version')==0?x.slice(0,i)+add+x.slice(i):x);
+  };
+})();
 // A real text field for phones and tablets: the game canvas cannot open the keyboard itself.
 window.trainerAsk=function(title,value,ok,cancel,cb){
   var f=document.getElementById('trainer-ask');
@@ -136,7 +149,7 @@ window.trainerAsk=function(title,value,ok,cancel,cb){
 
 		<script src="index.js"></script>
 		<script>
-const GODOT_CONFIG = {"args":[],"canvasResizePolicy":2,"emscriptenPoolSize":8,"ensureCrossOriginIsolationHeaders":true,"executable":"index","experimentalVK":false,"fileSizes":{"index.pck":22057484,"index.wasm":32012415},"focusCanvas":true,"gdextensionLibs":[],"godotPoolSize":4};
+const GODOT_CONFIG = {"args":[],"canvasResizePolicy":2,"emscriptenPoolSize":8,"ensureCrossOriginIsolationHeaders":true,"executable":"index","experimentalVK":false,"fileSizes":{"index.pck":1694804,"index.wasm":32012415},"focusCanvas":true,"gdextensionLibs":[],"godotPoolSize":4};
 const GODOT_THREADS_ENABLED = false;
 const engine = new Engine(GODOT_CONFIG);
 
