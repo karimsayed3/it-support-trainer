@@ -38,7 +38,7 @@ body {
 }
 
 #status {
-	background-color: #242424;
+	background-color: #030605;
 	display: flex;
 	flex-direction: column;
 	justify-content: center;
@@ -92,6 +92,36 @@ body {
 		</style>
 		<link id="-gd-engine-icon" rel="icon" type="image/png" href="index.icon.png" />
 <link rel="apple-touch-icon" href="index.apple-touch-icon.png"/>
+<style>
+#status{background:#030605!important}#status-splash{display:none!important}#status-progress{opacity:0!important}
+#boot{display:flex;flex-direction:column;align-items:center;gap:6px;width:min(420px,82vw);text-align:center;color:#f1f6f3;font-family:Tajawal,'Segoe UI',Tahoma,Arial,sans-serif;pointer-events:none}
+#boot svg{width:104px;height:104px;margin-bottom:12px;overflow:visible}#boot path{fill:none;stroke-width:9;stroke-linejoin:round}
+#boot .wire{stroke:#5cffb3;stroke-dasharray:100 100;stroke-dashoffset:100;transition:stroke-dashoffset .35s linear;filter:drop-shadow(0 0 7px rgba(92,255,179,.7))}
+#boot b{font-size:30px;line-height:1.25}#boot small{font-size:15px;color:#8fa9a0;letter-spacing:.06em}
+#boot .say{margin-top:22px;font-size:16px;color:#bcd3ca;min-height:1.5em}#boot .pct{font-size:14px;color:#5cffb3;font-variant-numeric:tabular-nums}
+#boot.full svg{animation:bootp 1.5s ease-in-out infinite;will-change:opacity}@keyframes bootp{50%{opacity:.35}}
+@media(max-height:360px){#boot svg{width:64px;height:64px;margin-bottom:4px}#boot .say{margin-top:8px}}
+</style>
+<script>
+// The loading page: the company's wire lights up as the game comes down.
+document.addEventListener('DOMContentLoaded',function(){
+  var st=document.getElementById('status'),pr=document.getElementById('status-progress');if(!st||!pr)return;
+  var d=document.createElement('div');d.id='boot';d.dir='rtl';
+  d.innerHTML='<svg viewBox=\'0 0 100 100\'><path stroke=\'#16352c\' d=\'M84 17H40A16.5 16.5 0 0 0 40 50H60A16.5 16.5 0 0 1 60 83H16\'/><path class=wire pathLength=100 d=\'M84 17H40A16.5 16.5 0 0 0 40 50H60A16.5 16.5 0 0 1 60 83H16\'/><circle cx=84 cy=17 r=10 fill=#5cffb3 /><circle class=end cx=16 cy=83 r=10 fill=#16352c /></svg><b>مدرب الدعم الفني</b><small dir=ltr>IT SUPPORT TRAINER</small><div class=say></div><div class=pct dir=ltr></div>';
+  st.insertBefore(d,st.firstChild);
+  var w=d.querySelector('.wire'),say=d.querySelector('.say'),pct=d.querySelector('.pct'),end=d.querySelector('.end');
+  var lines=[[0,'بنفتح الشركة…'],[.3,'بننوّر الدور الأرضي…'],[.6,'بنشغّل الأسانسير…'],[.85,'بنوصّل غرفة السيرفر…']];
+  function look(){
+    var k=pr.hasAttribute('value')&&pr.max>0?Math.min(1,pr.value/pr.max):0;
+    w.style.strokeDashoffset=100-100*k;pct.textContent=Math.round(k*100)+'%';
+    lines.forEach(function(l){if(k>=l[0])say.textContent=l[1];});
+    if(k>=.999){end.setAttribute('fill','#5cffb3');d.className='full';say.textContent='ثانية واحدة وتدخل…';}
+  }
+  new MutationObserver(look).observe(pr,{attributes:true});look();
+  var n=document.getElementById('status-notice');
+  new MutationObserver(function(){if(n.style.display=='block')d.style.display='none';}).observe(n,{attributes:true});
+});
+</script>
 <script>if(matchMedia('(pointer: coarse)').matches){const r=window.devicePixelRatio;if(r>2)Object.defineProperty(window,'devicePixelRatio',{get:()=>2,configurable:true})}</script>
 <style>
 #trainer-ask{position:fixed;inset:0 0 auto 0;z-index:10;display:none;gap:8px;align-items:center;flex-wrap:wrap;padding:10px max(12px,env(safe-area-inset-right)) 10px max(12px,env(safe-area-inset-left));background:#0b1f17;border-bottom:2px solid #5bb88c;font:18px Tahoma,Arial,sans-serif;touch-action:auto}
@@ -167,14 +197,14 @@ window.trainerAsk=function(title,value,ok,cancel,cb){
 		</noscript>
 
 		<div id="status">
-			<img id="status-splash" class="show-image--true fullsize--true use-filter--true" src="index.png" alt="">
+			<img id="status-splash" class="show-image--false fullsize--true use-filter--true" src="index.png" alt="">
 			<progress id="status-progress"></progress>
 			<div id="status-notice"></div>
 		</div>
 
 		<script src="index.js"></script>
 		<script>
-const GODOT_CONFIG = {"args":[],"canvasResizePolicy":2,"emscriptenPoolSize":8,"ensureCrossOriginIsolationHeaders":true,"executable":"index","experimentalVK":false,"fileSizes":{"index.pck":1895684,"index.wasm":32012415},"focusCanvas":true,"gdextensionLibs":[],"godotPoolSize":4};
+const GODOT_CONFIG = {"args":[],"canvasResizePolicy":2,"emscriptenPoolSize":8,"ensureCrossOriginIsolationHeaders":true,"executable":"index","experimentalVK":false,"fileSizes":{"index.pck":3071860,"index.wasm":32012415},"focusCanvas":true,"gdextensionLibs":[],"godotPoolSize":4};
 const GODOT_THREADS_ENABLED = false;
 const engine = new Engine(GODOT_CONFIG);
 
